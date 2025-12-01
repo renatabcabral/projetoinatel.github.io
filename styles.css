@@ -1,0 +1,399 @@
+:root {
+    --cor-click: #126ae2; 
+    --cor-sombra: #0a599b; 
+    --cor-text: black; 
+    --cor-back1: #edf2f4; 
+    --cor-back2: #6a937a; 
+    --cor-status-faltas: #f44336; 
+    --cor-status-cr: #4caf50; 
+    --md-sys-color-primary: var(--cor-click); 
+    --md-sys-color-on-primary: #FFFFFF; 
+    --md-sys-color-primary-container: var(--cor-back1); 
+    --md-sys-color-on-primary-container: #002020; 
+}
+
+.tema-limao {
+    --cor-click: #8bc34a; 
+    --cor-sombra: #5a8e32;
+    --cor-back1: #f1f8e9;
+    --cor-text: #212121;
+    --cor-status-faltas: #d32f2f;
+    --cor-status-cr: #388e3c;
+}
+
+.tema-dark {
+    --cor-click: #64b5f6; 
+    --cor-sombra: #1e88e5;
+    --cor-back1: #121212; 
+    --cor-text: #f0f0f0; 
+    --cor-status-faltas: #e57373;
+    --cor-status-cr: #81c784;
+}
+
+body { 
+    margin: 0; 
+    background-color: var(--cor-back1); 
+    transition: background-color 0.3s ease; 
+}
+@import url(https://fonts.googleapis.com/css?family=Arimo);
+.font { 
+    font-family: "Arimo", sans-serif; 
+    font-size: 11pt; 
+    color: var(--cor-text); 
+    transition: color 0.3s ease;
+}
+
+.material-symbols-outlined { color: var(--cor-click); transition: color 0.3s ease; }
+.icoG { font-size: 30px; }
+.icoP { font-size: 20px; }
+
+header { 
+    position: sticky; 
+    height: 55px; 
+    top: 0; 
+    background-color: white; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); 
+    z-index: 10; 
+    display: flex; 
+    align-items: center;
+    justify-content: space-between; 
+    width: 100%; 
+    margin: 0; 
+    padding: 0; 
+}
+.tema-dark header { background-color: #212121; }
+
+#header_content_home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 15px;
+}
+.vagas-active #header_content_home {
+    display: none !important;
+}
+
+#header_left_buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+}
+#header_right_buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#logo { 
+    margin: 0 auto; 
+}
+.svg_logo { width: 80px; height: 25px; }
+.path_logo { fill: var(--cor-click); transition: fill 0.3s ease; }
+
+#menu, #vagas_button, #search_icon_home, #perfil { 
+    cursor: pointer; 
+    line-height: 0; 
+}
+#vagas_button .icoG {
+    color: var(--cor-sombra); 
+    transition: color 0.3s ease;
+}
+
+#search_wrapper {
+    display: none;
+    align-items: center;
+    width: 100%;
+    padding: 0 15px;
+    height: 55px;
+    background-color: transparent;
+}
+.vagas-active #search_wrapper {
+    display: flex; 
+}
+#vagas_search_input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 11pt;
+    padding: 5px 0;
+    margin-left: 10px;
+    background-color: transparent;
+    color: var(--cor-text);
+}
+.tema-dark #vagas_search_input::placeholder {
+    color: #aaa;
+}
+.back_arrow { font-size: 24px; cursor: pointer; }
+
+.content_box { 
+    background-color: white; 
+    padding: 15px; 
+    margin: 15px 15px; 
+    border-radius: 10px; 
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1); 
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.tema-dark .content_box { background-color: #212121; }
+
+#user_name { font-size: 14pt; margin-bottom: 10px; font-weight: bold; color: var(--cor-text); }
+.tema-dark #user_name { color: #f0f0f0; }
+
+#mns_box { margin-top: 5px; display: flex; align-items: flex-start; }
+#icon { width: 24px; flex-shrink: 0; margin-top: 3px; }
+#mns { padding: 0 5px; flex-grow: 1; font-size: 10pt; } 
+.tema-dark #mns { color: #ccc; }
+
+.content_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+.tema-dark .content_header { border-bottom: 1px solid #333; }
+.header_titulo { font-size: 10pt; font-weight: 600; color: #555; }
+.tema-dark .header_titulo { color: #aaa; }
+
+.aula_item, .prova_item {
+    margin-top: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.aula_item:last-child, .prova_item:last-child { border-bottom: none; }
+.aula_codigo, .prova_data { font-size: 10pt; font-weight: 700; color: var(--cor-click); margin-bottom: 2px; }
+.aula_nome, .prova_nome { font-size: 11pt; font-weight: 600; color: var(--cor-text); }
+.aula_info, .prova_info { font-size: 9pt; color: #666; margin-top: 2px; }
+.tema-dark .aula_info, .tema-dark .prova_info { color: #bbb; }
+
+.aula_status_container { margin-top: 5px; display: flex; gap: 8px; }
+.status_info { font-size: 8pt; padding: 4px 8px; border-radius: 15px; font-weight: 700; color: white; }
+.faltas { background-color: var(--cor-status-faltas); }
+.cr { background-color: var(--cor-status-cr); }
+
+.evento_img_placeholder {
+    height: 100px;
+    background-color: #eee;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.evento_titulo { font-size: 12pt; font-weight: 700; color: var(--cor-click); }
+.evento_descricao { font-size: 9pt; color: #555; margin-bottom: 8px; }
+.evento_detalhes { font-size: 9pt; color: var(--cor-text); display: flex; align-items: center; gap: 15px; }
+.evento_detalhes .icoP { font-size: 16px; margin-right: 4px; vertical-align: middle; }
+
+#menu_aba { 
+    height: 100%; 
+    width: 80%; 
+    max-width: 300px; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    background-color: white; 
+    transition: 0.5s; 
+    z-index: 20; 
+    display: none; 
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+}
+.tema-dark #menu_aba { background-color: #212121; }
+#menu_bot { 
+    padding: 20px; 
+    cursor: pointer; 
+    font-weight: 600; 
+    font-size: 12pt; 
+    color: var(--cor-click); 
+    transition: background-color 0.3s;
+}
+#menu_bot:hover { background-color: #f0f0f0; }
+.tema-dark #menu_bot:hover { background-color: #333; }
+
+#vagas_container {
+    margin: 0;
+    min-height: calc(100vh - 55px); 
+    box-shadow: none;
+    background-color: var(--cor-back1);
+    padding: 15px; 
+    display: none;
+}
+
+.vaga_item {
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 5px solid var(--cor-click); 
+    border-radius: 8px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: block; 
+}
+.tema-dark .vaga_item { background-color: #333; }
+.vaga_titulo { font-weight: 700; font-size: 12pt; color: var(--cor-click); margin-bottom: 5px; }
+.vaga_descricao { font-size: 10pt; color: #555; margin-bottom: 10px; }
+.tema-dark .vaga_descricao { color: #ccc; }
+
+.vaga_links_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+}
+
+.vaga_link {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: var(--cor-click);
+    color: white !important; 
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 10pt;
+    transition: background-color 0.3s ease;
+    cursor: pointer; 
+}
+.vaga_link:hover { background-color: var(--cor-sombra); }
+
+.candidatura_status {
+    display: flex;
+    align-items: center;
+    font-size: 10pt;
+    font-weight: 700;
+    color: var(--cor-status-cr);
+    background-color: #e8f5e9;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+.tema-dark .candidatura_status {
+    background-color: #1e3b1e;
+}
+
+.candidatura_status .check_icon {
+    font-size: 18px;
+    color: var(--cor-status-cr);
+    margin-right: 5px;
+}
+
+#candidatura_modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); 
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+#candidatura_form_container {
+    background-color: white; 
+    width: 100%;
+    max-width: 450px;
+    margin: 0;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    animation: fadeIn 0.3s ease-out;
+}
+.tema-dark #candidatura_form_container { background-color: #212121; }
+
+#candidatura_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+.tema-dark #candidatura_header { border-bottom: 1px solid #333; }
+
+#candidatura_header h3 {
+    margin: 0;
+    font-size: 14pt;
+    font-weight: 700;
+    color: var(--cor-click);
+}
+
+#vaga_titulo_modal {
+    font-size: 12pt;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    color: var(--cor-text);
+}
+
+#close_modal {
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.form_group {
+    margin-bottom: 15px;
+}
+
+.form_group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 10pt;
+}
+
+.form_group input[type="text"],
+.form_group input[type="email"],
+.form_group input[type="url"],
+.form_group input[type="tel"],
+.form_group input[type="number"],
+.form_group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; 
+    background-color: var(--cor-back1);
+    resize: vertical;
+}
+.tema-dark .form_group input,
+.tema-dark .form_group textarea {
+    background-color: #444;
+    border-color: #555;
+    color: #f0f0f0;
+}
+
+#formulario_candidatura button[type="submit"] {
+    width: 100%;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 768px) {
+    main {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 20px 0;
+    }
+    
+    .content_box {
+        width: calc(100% - 30px);
+        margin: 15px auto;
+    }
+
+    .vaga_item {
+        width: calc(100% - 30px);
+        margin: 0 auto 15px auto !important;
+    }
+}
